@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OpsBox helps teams bring everyday operations, tasks and workplace information into clearer view.">
+  <meta name="theme-color" content="#f7faff">
+  <title>OpsBox — Make work clearer</title>
+  <style>
+    :root {
+      --ink: #14243b;
+      --muted: #62738a;
+      --blue: #2463eb;
+      --blue-dark: #1748b7;
+      --blue-soft: #eaf1ff;
+      --line: #e4ebf4;
+      --surface: #ffffff;
+      --bg: #f7faff;
+      --shadow: 0 18px 55px rgba(30, 64, 120, .10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1140px, calc(100% - 44px)); margin: 0 auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.88);
+      border-bottom: 1px solid rgba(228,235,244,.85); backdrop-filter: blur(14px);
+    }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: -.055em; font-size: 1.42rem; }
+    .brand-mark {
+      width: 36px; height: 36px; display: grid; place-items: center; color: white;
+      border-radius: 11px; background: linear-gradient(145deg, #3b82f6, #1748b7);
+      box-shadow: 0 7px 18px rgba(36,99,235,.24);
+    }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #52647d; font-size: .92rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 0; border-radius: 999px; background: var(--blue); color: white;
+      padding: 12px 19px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(36,99,235,.18); transition: transform .2s, background .2s, box-shadow .2s;
+    }
+    .nav-cta:hover, .button:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 12px 25px rgba(36,99,235,.22); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: white; color: var(--ink); border-radius: 12px; padding: 9px 12px; }
+    .hero { padding: 84px 0 76px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 52px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); background: var(--blue-soft); border: 1px solid #d8e5ff; border-radius: 999px; padding: 7px 12px; font-size: .78rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #2f75f5; box-shadow: 0 0 0 4px #d5e4ff; }
+    h1 { margin: 22px 0 18px; max-width: 650px; font-size: clamp(2.8rem, 5.5vw, 4.65rem); line-height: 1.03; letter-spacing: -.065em; font-weight: 850; }
+    h1 span { color: var(--blue); }
+    .hero-copy { max-width: 560px; color: var(--muted); font-size: 1.12rem; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; margin-top: 30px; }
+    .button.secondary { background: white; color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+    .button.secondary:hover { border-color: #b9cdf5; color: var(--blue); background: white; }
+    .hero-note { margin-top: 18px; color: #8492a5; font-size: .83rem; }
+    .visual-wrap { position: relative; min-height: 450px; display: grid; place-items: center; }
+    .visual-glow { position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, #e3edff 0%, rgba(227,237,255,0) 70%); }
+    .orbit { position: absolute; width: 410px; height: 410px; border: 1px dashed #c9d9f5; border-radius: 50%; animation: rotate 38s linear infinite; }
+    .orbit:before, .orbit:after { content: ""; position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #4f8cff; box-shadow: 0 0 0 7px #e4eeff; }
+    .orbit:before { top: 48px; left: 62px; } .orbit:after { bottom: 53px; right: 42px; background: #8b78ee; box-shadow: 0 0 0 7px #eeeaff; }
+    .hub-card { position: relative; z-index: 2; width: min(100%, 430px); background: white; border: 1px solid #e6edf7; border-radius: 23px; padding: 21px; box-shadow: 0 25px 70px rgba(37,72,130,.16); animation: float 6s ease-in-out infinite; }
+    .hub-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 17px; border-bottom: 1px solid #edf1f7; }
+    .hub-title { font-weight: 800; font-size: .96rem; }
+    .live-pill { color: #16845d; background: #e9f8f1; border-radius: 999px; padding: 5px 9px; font-size: .68rem; font-weight: 800; }
+    .hub-sub { color: #8a98aa; font-size: .75rem; margin-top: 3px; }
+    .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin: 17px 0; }
+    .metric { border: 1px solid #edf1f7; border-radius: 14px; padding: 13px; background: #fcfdff; }
+    .metric-label { color: #7a899d; font-size: .7rem; font-weight: 650; }
+    .metric-value { margin-top: 5px; font-size: 1.55rem; letter-spacing: -.05em; font-weight: 850; }
+    .metric-trend { color: #16845d; font-size: .68rem; font-weight: 700; }
+    .work-row { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-top: 1px solid #f0f3f8; }
+    .work-icon { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px; display: grid; place-items: center; color: #2463eb; background: #edf3ff; }
+    .work-icon svg { width: 17px; height: 17px; }
+    .work-name { font-size: .78rem; font-weight: 750; }
+    .work-desc { color: #8795a8; font-size: .67rem; }
+    .work-status { margin-left: auto; color: #2673dd; background: #edf4ff; border-radius: 999px; padding: 4px 8px; font-size: .64rem; font-weight: 750; white-space: nowrap; }
+    .floating-tag { position: absolute; z-index: 3; display: flex; align-items: center; gap: 9px; background: white; border: 1px solid #e8eef8; border-radius: 14px; padding: 11px 14px; box-shadow: 0 12px 30px rgba(37,72,130,.12); font-size: .76rem; font-weight: 750; animation: float 5s ease-in-out infinite; }
+    .floating-tag.one { top: 70px; right: -4px; } .floating-tag.two { bottom: 62px; left: -10px; animation-delay: -2s; }
+    .tag-check { width: 25px; height: 25px; display: grid; place-items: center; border-radius: 8px; background: #e8f8f1; color: #159568; }
+    .tag-check svg { width: 15px; height: 15px; }
+    .section { padding: 78px 0; }
+    .section.white { background: white; border-top: 1px solid #edf1f7; border-bottom: 1px solid #edf1f7; }
+    .section-heading { max-width: 650px; margin: 0 auto 42px; text-align: center; }
+    .section-heading h2 { margin: 13px 0 12px; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.12; letter-spacing: -.055em; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 25px; transition: transform .22s, box-shadow .22s, border-color .22s; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #cbdcff; }
+    .service-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; color: var(--blue); background: var(--blue-soft); }
+    .service-icon svg { width: 23px; height: 23px; }
+    .service-card h3 { margin: 19px 0 8px; font-size: 1.12rem; letter-spacing: -.025em; }
+    .service-card p { color: var(--muted); margin: 0; font-size: .91rem; line-height: 1.7; }
+    .approach { display: grid; grid-template-columns: .9fr 1.1fr; gap: 65px; align-items: center; }
+    .approach-copy h2 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -.055em; margin: 15px 0; }
+    .approach-copy p { color: var(--muted); }
+    .steps { display: grid; gap: 13px; }
+    .step { display: flex; gap: 17px; background: white; border: 1px solid var(--line); border-radius: 17px; padding: 17px; }
+    .step-number { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border-radius: 11px; color: var(--blue); background: var(--blue-soft); font-weight: 850; }
+    .step h3 { margin: 0 0 4px; font-size: .96rem; }
+    .step p { margin: 0; color: var(--muted); font-size: .84rem; }
+    .cta-panel { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 42px; color: white; border-radius: 26px; background: linear-gradient(115deg, #1748b7, #3277f4); box-shadow: 0 18px 40px rgba(36,99,235,.2); }
+    .cta-panel h2 { margin: 0 0 8px; font-size: clamp(1.7rem, 3vw, 2.35rem); letter-spacing: -.05em; }
+    .cta-panel p { margin: 0; color: #dce8ff; max-width: 570px; }
+    .cta-panel .button { background: white; color: #1748b7; box-shadow: none; white-space: nowrap; }
+    footer { padding: 30px 0; background: white; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: #7c8ba0; font-size: .82rem; }
+    .footer-brand { color: var(--ink); font-weight: 850; letter-spacing: -.04em; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero-copy { max-width: 680px; }
+      .visual-wrap { min-height: 420px; }
+      .approach { grid-template-columns: 1fr; gap: 30px; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 32px, 560px); }
+      .nav { height: 68px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 17px; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 58px 0 45px; }
+      h1 { font-size: clamp(2.65rem, 12vw, 4rem); }
+      .hero-copy { font-size: 1rem; }
+      .visual-wrap { min-height: 360px; }
+      .orbit { width: 320px; height: 320px; }
+      .hub-card { width: min(100%, 390px); padding: 16px; }
+      .floating-tag.one { top: 15px; right: 0; } .floating-tag.two { bottom: 20px; left: 0; }
+      .service-grid { grid-template-columns: 1fr; }
+      .section { padding: 60px 0; }
+      .cta-panel { flex-direction: column; align-items: flex-start; padding: 29px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="OpsBox home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7.5 12 4l7 3.5v9L12 20l-7-3.5v-9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        OpsBox
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#services">What we do</a>
+        <a href="#approach">Our approach</a>
+        <a href="#overview">Platform overview</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Practical tools for better work</div>
+          <h1>Make everyday work <span>clearer.</span></h1>
+          <p class="hero-copy">OpsBox brings structure to the moving parts of your organisation — helping teams see what needs attention, keep work organised and make more confident decisions.</p>
+          <div class="hero-actions">
+            <a class="button" href="#services">Explore what we do <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="#overview">See the overview</a>
+          </div>
+          <p class="hero-note">Simple systems. Useful visibility. Better-informed teams.</p>
+        </div>
+
+        <div class="visual-wrap" aria-label="Illustration of a workplace operations overview">
+          <div class="visual-glow"></div><div class="orbit"></div>
+          <div class="floating-tag one"><span class="tag-check"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Work, in clearer view</div>
+          <div class="hub-card">
+            <div class="hub-top">
+              <div><div class="hub-title">Workspace overview</div><div class="hub-sub">A simple view of the work ahead</div></div>
+              <span class="live-pill">● DEMO VIEW</span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><div class="metric-label">Open tasks</div><div class="metric-value" data-count="18">0</div><div class="metric-trend">Across active projects</div></div>
+              <div class="metric"><div class="metric-label">On track</div><div class="metric-value" data-count="92" data-suffix="%">0</div><div class="metric-trend">Illustrative progress</div></div>
+              <div class="metric"><div class="metric-label">Items to review</div><div class="metric-value" data-count="4">0</div><div class="metric-trend">Needs a closer look</div></div>
+              <div class="metric"><div class="metric-label">Completed</div><div class="metric-value" data-count="36">0</div><div class="metric-trend">This sample period</div></div>
+            </div>
+            <div class="work-row">
+              <span class="work-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4zM8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><div class="work-name">Project updates</div><div class="work-desc">Keep owners and next steps visible</div></div>
+              <span class="work-status">In progress</span>
+            </div>
+            <div class="work-row">
+              <span class="work-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <div><div class="work-name">Review queue</div><div class="work-desc">Bring follow-ups into one view</div></div>
+              <span class="work-status">4 items</span>
+            </div>
+          </div>
+          <div class="floating-tag two"><span class="tag-check"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> One organised workspace</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">What we do</div>
+          <h2>Less chasing. More clarity.</h2>
+          <p>We focus on practical ways to organise information, make responsibilities visible and help teams keep momentum.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Operational visibility</h3>
+            <p>Bring everyday activity, priorities and follow-ups into a more useful shared view.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>Risk and issue tracking</h3>
+            <p>Record issues, assign ownership and make next steps easier to follow through.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 20c.5-3.2 2.3-5 5.5-5s5 1.8 5.5 5M16 5.5a3 3 0 0 1 0 5.8M17 15c2.2.5 3.4 2.1 3.7 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>People and development</h3>
+            <p>Support structured learning, clear expectations and consistent development records.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach">
+      <div class="container approach">
+        <div class="approach-copy reveal">
+          <div class="eyebrow">Our approach</div>
+          <h2>Useful systems should make work simpler.</h2>
+          <p>OpsBox is built around a straightforward idea: good information is only useful when people can understand it and act on it. We favour clear layouts, sensible workflows and tools that solve a real problem without adding unnecessary complexity.</p>
+          <a class="button" href="#contact">Start a conversation <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><span class="step-number">01</span><div><h3>Understand the work</h3><p>Identify the information people need and where handovers or follow-ups become difficult.</p></div></article>
+          <article class="step reveal"><span class="step-number">02</span><div><h3>Build a clear structure</h3><p>Shape simple tools, views and routines around the task — not the other way around.</p></div></article>
+          <article class="step reveal"><span class="step-number">03</span><div><h3>Review and improve</h3><p>Use feedback and practical checks to keep the system understandable and useful.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="overview">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">Platform overview</div>
+          <h2>A clearer picture of what is happening.</h2>
+          <p>This prototype shows the direction for an OpsBox workspace: a central overview with simple indicators, useful categories and clear next steps.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal"><div class="service-icon">◎</div><h3>See the essentials</h3><p>Surface the key information without forcing people through complicated menus.</p></article>
+          <article class="service-card reveal"><div class="service-icon">↗</div><h3>Know what needs attention</h3><p>Make open work and follow-ups easier to spot and discuss.</p></article>
+          <article class="service-card reveal"><div class="service-icon">✓</div><h3>Keep progress visible</h3><p>Show movement over time with clear, understandable summaries.</p></article>
+        </div>
+        <p style="text-align:center;color:#8997aa;font-size:.78rem;margin:22px 0 0;">Illustrative interface and sample figures only — not connected to a live system.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div><h2>Make the moving parts easier to manage.</h2><p>Have a process that could be clearer? Let's explore a practical way to organise it.</p></div>
+          <a class="button" href="mailto:hello@opsbox.example?subject=OpsBox%20enquiry">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><span class="footer-brand">OpsBox</span> <span>· Practical tools for better work</span></div>
+      <div>© <span id="year"></span> OpsBox · Prototype concept</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? 'Close' : 'Menu';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = 'Menu';
+    }));
+
+    // Reveal sections as they enter the viewport
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Animate the sample dashboard figures once
+    const countObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.count || 0);
+        const suffix = el.dataset.suffix || '';
+        const start = performance.now();
+        const duration = 1000;
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        countObserver.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
